@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH Plugin Smart Updater",
+    "description": "Automatically checks installed npm & GitHub plugins on DeepSeek Harness launch and updates after user confirmation; automatically force-updates installed plugins whenever DeepSeek Harness core upgrades."
+  }
+}

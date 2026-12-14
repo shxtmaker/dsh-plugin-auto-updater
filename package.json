@@ -1,0 +1,76 @@
+{
+  "name": "dsh-smart-updater",
+  "version": "1.0.0",
+  "description": "Smart plugin auto-updater for DeepSeek Harness (DSH): checks installed npm & GitHub plugins on startup and updates after user confirmation, and automatically force-updates installed plugins whenever the DSH core version upgrades.",
+  "type": "module",
+  "main": "lib/index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "scripts",
+    "locale",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node --check lib/index.js && node --check lib/client.js && node --check lib/semver.js && node --check lib/state.js && node --check lib/env.js && node --check lib/registry.js && node --check lib/plugin-updater.js && node --check lib/routes.js && node --check scripts/smoke-check.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "smoke": "node scripts/smoke-check.mjs",
+    "prepack": "node --check lib/index.js && node --check lib/client.js"
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.1"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.0",
+    "@deepseek-ai/schemastery": ">=1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    },
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "auto-update",
+    "plugin-updater",
+    "plugin-manager"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shxtmaker/dsh-plugin-auto-updater.git"
+  },
+  "homepage": "https://github.com/shxtmaker/dsh-plugin-auto-updater#readme",
+  "bugs": {
+    "url": "https://github.com/shxtmaker/dsh-plugin-auto-updater/issues"
+  },
+  "license": "MIT"
+}

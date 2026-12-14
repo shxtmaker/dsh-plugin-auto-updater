@@ -1,0 +1,22 @@
+# dsh-smart-updater bundle patch: inserts the plugin smart auto-updater row.
+# Users can override any config key in ~/.dsh/profiles/<profile>/cordis.patch.yml by id.
+- insert:
+    - id: dsh-smart-updater
+      name: dsh-smart-updater
+      config:
+        enabled: true
+        checkPluginsOnStartup: true
+        askBeforePluginUpdate: true
+        forceUpdatePluginsOnCoreUpgrade: true
+        forcePullGithubHeadOnCoreUpgrade: true
+        startupDelayMs: 4000
+        checkIntervalMs: 14400000
+        registry: npmjs
+        customRegistry: ""
+        fallbackToOfficial: true
+        includePrereleasePlugins: false
+        cooldownMs: 43200000
+        requestTimeoutMs: 12000
+        installTimeoutMs: 240000
+        dshCommand: dsh
+        logToConsole: true

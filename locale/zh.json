@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH 插件智能更新器",
+    "description": "打开 DeepSeek Harness 自动检测已安装的 npm/GitHub 插件并询问后自动更新；检测到 DeepSeek Harness 本体版本更新后，自动强制拉取并更新已安装插件（不改动本体）。"
+  }
+}
